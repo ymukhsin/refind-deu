@@ -26,10 +26,10 @@ ReFind is a database-driven lost & found web application for Dong-Eui University
 
 | Member | Role |
 |---|---|
-| Yigitaliev Mukhsinjon | Backend Lead |
-| Yigitalieva Mubina | Database Lead |
-| Abdumutallibov Muhammadali | Frontend Lead |
-| Nuriddinov Asror | Auth & Security Lead |
+| Yigitaliev Mukhsinjon | Intro, Database & Auth |
+| Yigitalieva Mubina | Claims & Returns |
+| Abdumutallibov Muhammadali | Listings Management |
+| Nuriddinov Asror | Admin & Moderation |
 
 ## 🧱 Tech Stack
 
