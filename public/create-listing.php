@@ -124,9 +124,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors) && $extension !== null) {
 
+        $upload_dir = __DIR__ . '/assets/uploads';
+
+        // Ensure the upload directory exists (fresh clones may not include it).
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0755, true);
+        }
+
         $filename = bin2hex(random_bytes(16)) . '.' . $extension;
 
-        $upload_path = __DIR__ . '/assets/uploads/' . $filename;
+        $upload_path = $upload_dir . '/' . $filename;
 
         if (move_uploaded_file($image['tmp_name'], $upload_path)) {
 
