@@ -82,7 +82,7 @@ refind/
     ├── confirm-return.php     # confirm the return (POST)
     ├── my-returns.php         # return history
     ├── admin.php              # admin panel (role-gated)
-    ├── admin-close-listing.php# admin close (POST)
+    ├── admin-close-listing.php # admin close (POST)
     └── assets/
         ├── css/style.css      # navy / blue theme
         ├── js/                # (reserved)
@@ -104,35 +104,86 @@ refind/
 
 Foreign keys use `CASCADE` / `RESTRICT` / `SET NULL`; `claims` enforces a unique `(listing_id, claimant_id)` constraint and `returns` enforces a unique `claim_id`.
 
+## ✅ Prerequisites
+
+- **XAMPP** installed with **Apache** and **MySQL/MariaDB** (PHP 8.0 or newer included) — <https://www.apachefriends.org/>
+- A web browser.
+- The project folder inside XAMPP's web root, i.e. `C:\xampp\htdocs\refind`.
+
 ## 🚀 Local Setup (XAMPP)
 
-1. **Clone into the web root**
+### 1. Start XAMPP
 
-   ```bash
-   git clone <repository-url> C:/xampp/htdocs/refind
-   ```
+Open the **XAMPP Control Panel** and click **Start** for both **Apache** and **MySQL**. Both status lights should turn green.
 
-2. **Create your local config**
+> If Apache or MySQL refuses to start, another program may be using port 80 or 3306 (Skype, IIS, another MySQL). Stop it, then start XAMPP again.
 
-   ```bash
-   copy config/config.example.php config/config.php
-   ```
+### 2. Put the project in `htdocs`
 
-   Defaults target local XAMPP MySQL (`localhost`, database `refind`, user `root`, empty password).
+Clone the repository directly into XAMPP's web root:
 
-3. **Import the database** — open `http://localhost/phpmyadmin`, then import `database/schema.sql`. It creates the `refind` database, all six tables, and the seed data.
+```bash
+git clone https://github.com/ymukhsin/refind-deu.git C:/xampp/htdocs/refind
+```
 
-   Or from a terminal:
+Or download the ZIP from GitHub, extract it, and rename the folder to `refind` so the path becomes `C:\xampp\htdocs\refind`.
 
-   ```bash
-   mysql -u root -p < database/schema.sql
-   ```
+### 3. Create `config/config.php`
 
-4. **Open the app**
+A fresh clone does **not** include `config/config.php` (it is gitignored so each developer keeps their own credentials). Create it from the template:
 
-   ```
-   http://localhost/refind/public/
-   ```
+- **Windows (Command Prompt / PowerShell):**
+  ```bash
+  copy config\config.example.php config\config.php
+  ```
+- **macOS / Linux:**
+  ```bash
+  cp config/config.example.php config/config.php
+  ```
+
+The defaults already match a standard XAMPP install (`localhost`, database `refind`, user `root`, empty password). Only edit `config/config.php` if your MySQL `root` account has a password.
+
+### 4. Create and import the database
+
+1. Open **phpMyAdmin** at <http://localhost/phpmyadmin>.
+2. Click the **Import** tab (do not select a database first — the script creates `refind` itself).
+3. Click **Choose File**, select `database/schema.sql`, then click **Go** (Import).
+4. Wait for the green *"Import has been successfully finished"* message.
+
+Or from a terminal, run this from the project root:
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+This creates the `refind` database, all six tables, and the demo/seed data.
+
+### 5. Open the app
+
+Visit:
+
+```
+http://localhost/refind/public/
+```
+
+The home page should load. Use **Browse Listings** to see the seeded items, or **Login** to sign in.
+
+### 6. Log in
+
+Use any account from [Demo Accounts](#-demo-accounts-seeded) below — for example `john@example.com` / `password`.
+
+## 🧯 Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `require(config/config.php): failed to open stream` | Step 3 was skipped — copy `config/config.example.php` to `config/config.php`. |
+| `Database connection failed. Check your MySQL settings.` | MySQL is not running (start it in XAMPP), or `config/config.php` has wrong `DB_USER` / `DB_PASS`. |
+| `Access denied for user 'root'@'localhost'` | Your MySQL `root` has a password — set `DB_PASS` in `config/config.php` to match. |
+| `Unknown database 'refind'` | The schema was not imported — repeat step 4. |
+| Apache won't start | Port 80 is taken — stop the other program or change Apache's port. |
+| MySQL won't start | Port 3306 is taken — stop the other MySQL service or change the port. |
+| Directory listing or 404 | The folder must be exactly `C:\xampp\htdocs\refind`, and the URL must end with `/refind/public/`. |
+| "Could not save the image" | `public/assets/uploads/` must be writable by Apache; the app creates it automatically on first upload. |
 
 ## 🔑 Demo Accounts (seeded)
 
@@ -143,6 +194,18 @@ Foreign keys use `CASCADE` / `RESTRICT` / `SET NULL`; `claims` enforces a unique
 | User | `david@example.com` | `password` |
 | User | `emma@example.com` | `password` |
 | Admin | `admin@refind.com` | `admin123` |
+
+## 🧭 Quick Walkthrough
+
+After logging in, try the basic flow:
+
+1. **Browse Listings** — the seeded items appear with type, category, location, and status.
+2. **Report Item** — create a listing (optional image upload).
+3. **Claim This Item** — as a *different* user, open a "Found" listing and submit a claim.
+4. **Received Claims** — back on the reporter's account, approve the claim.
+5. **Confirm Return** — record the hand-over; the listing becomes *resolved*.
+6. **My Listings / My Claims / My Returns** — track everything from the dashboard.
+7. **Admin Panel** — log in as `admin@refind.com` to browse users, listings, claims, and returns.
 
 ## 📈 Development Progress
 
