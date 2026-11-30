@@ -112,8 +112,7 @@ Relationships are enforced with foreign keys (`CASCADE` / `RESTRICT` / `SET NULL
 - [x] Core Scaffolding — directory structure, config, shared includes
 - [x] PDO Connection — `includes/db.php`
 - [x] Database Schema — `database/schema.sql` (6 tables + seed data)
-- [x] Authentication — login / register / logout
-- [x] Item Listings — lost & found CRUD
-- [x] Claims & Returns — claim review and item handover
-- [x] File Uploads — item image uploads
-- [ ] Admin Page
+- [ ] Authentication — login / register / logout
+- [ ] Item Listings — lost & found CRUD
+- [ ] Claims & Returns — claim review and item handover
+- [ ] File Uploads — item image uploads
