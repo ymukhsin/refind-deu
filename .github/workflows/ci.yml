@@ -1,0 +1,51 @@
+name: CI
+
+# Every push to main and every pull request must survive this.
+# Branch protection requires the "lint (php)" check, so a file with a syntax
+# error — or a committed local config with real credentials — cannot merge.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: lint (php)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Show the PHP version
+        run: php --version | head -1
+
+      - name: Syntax-check every PHP file
+        run: |
+          fail=0
+          count=0
+          while IFS= read -r f; do
+            count=$((count + 1))
+            if ! php -l "$f" > /dev/null 2>&1; then
+              echo "SYNTAX ERROR in $f"
+              php -l "$f" 2>&1 | head -3
+              fail=1
+            fi
+          done < <(find . -name '*.php' -not -path './.git/*')
+          echo "checked $count file(s)"
+          exit $fail
+
+      - name: Guard against committed credentials
+        run: |
+          if git ls-files --error-unmatch config/config.php > /dev/null 2>&1; then
+            echo "config/config.php is tracked — it holds DB credentials and must stay local"
+            exit 1
+          fi
+          echo "no local config committed"
+
+      - name: Confirm the expected layout
+        run: |
+          test -f config/config.example.php
+          test -d public
+          echo "layout OK"
