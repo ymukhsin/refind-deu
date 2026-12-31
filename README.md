@@ -4,6 +4,14 @@
 
 ReFind is a database-driven lost & found web application for Dong-Eui University. Students can report lost or found items, browse and search listings, claim found items, and track the return process — all built with procedural PHP, PDO, and MySQL for the Web Programming 2 course.
 
+## 📸 Screenshots
+
+| Home | Browse listings |
+|:---:|:---:|
+| ![Home page](docs/screenshots/home.png) | ![Browse listings](docs/screenshots/listings.png) |
+
+![Listing details](docs/screenshots/detail.png)
+
 ## ⚡ Quick Info
 
 | | |
